@@ -118,6 +118,67 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .gallery-item-label{font-size:0.72rem;font-weight:600;color:#fff}
 .gallery-item-zoom{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:6px;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0;transition:opacity .2s}
 .gallery-item:hover .gallery-item-zoom{opacity:1}
+
+
+/* =========================================
+   FLUTTER PROJECT - MOBILE PHONE GALLERY
+========================================= */
+
+.flutter-gallery .gallery-grid-view {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 28px;
+    align-items: start;
+}
+
+.flutter-gallery .gallery-item {
+    aspect-ratio: 9 / 19.5;
+    background: #080b12;
+    border: 2px solid #334155;
+    border-radius: 32px;
+    padding: 7px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+.flutter-gallery .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #080b12;
+    border-radius: 24px;
+    transform: none;
+}
+
+.flutter-gallery .gallery-item:hover img {
+    transform: none;
+}
+
+.flutter-gallery .gallery-item-overlay {
+    border-radius: 24px;
+}
+
+.flutter-gallery .gallery-grid-view.cols-3 .gallery-item:first-child {
+    grid-column: auto;
+    aspect-ratio: 9 / 19.5;
+}
+
+.flutter-gallery .gallery-strip .gallery-item {
+    flex: 0 0 190px;
+    height: auto;
+    aspect-ratio: 9 / 19.5;
+}
+
+@media (max-width: 768px) {
+    .flutter-gallery .gallery-grid-view {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .flutter-gallery .gallery-item {
+        border-radius: 24px;
+    }
+}
+
 .gallery-grid-view.cols-3 .gallery-item:first-child{grid-column:1/3;aspect-ratio:16/7}
 .gallery-strip{display:flex;gap:0.75rem;overflow-x:auto;padding-bottom:0.5rem;scroll-snap-type:x mandatory}
 .gallery-strip::-webkit-scrollbar{height:4px}
@@ -816,6 +877,80 @@ images: [
 'screenshots/file-manager/image7.png',
 'screenshots/file-manager/image8.png'
 ]
+},
+
+{
+  id: 21,
+  name: 'Flutter Expense Tracker',
+  tech: 'Flutter',
+  desc: 'A mobile expense management application to track income, expenses, budgets, recurring transactions and financial analytics.',
+  overview: 'Flutter Expense Tracker is a personal finance management application developed using Flutter. The application helps users manage their daily income and expenses, monitor their financial balance, create monthly budgets, manage recurring transactions, and analyze spending patterns through interactive financial charts. It provides a clean and responsive interface with dedicated sections for dashboard, transactions, budgets, recurring payments, analytics, and account settings.',
+  github: '#',
+  createdAt: '2026-12-03',
+  contributor: 'K Ansar',
+
+  techStack: [
+    {
+      label: 'Frontend & Framework',
+      icon: '📱',
+      type: 'frontend',
+      tools: ['Flutter', 'Dart']
+    },
+    {
+      label: 'Backend & API',
+      icon: '⚙️',
+      type: 'backend',
+      tools: ['REST API']
+    },
+    {
+      label: 'Development Tools',
+      icon: '🛠️',
+      type: 'other',
+      tools: ['VS Code', 'Git', 'GitHub']
+    }
+  ],
+
+  tools: [
+    'Flutter',
+    'Dart',
+    'REST API',
+    'VS Code',
+    'Git',
+    'GitHub'
+  ],
+
+  features: [
+    'Personal financial dashboard with total balance overview',
+    'Income and expense tracking',
+    'Transaction history with search and category filters',
+    'Monthly budget creation and expense monitoring',
+    'Recurring income and expense management',
+    'Monthly financial trend analytics',
+    'Income vs expenses comparison charts',
+    'Expense category visualization using doughnut charts',
+    'Spending insights and financial summaries',
+    'Account settings and profile management',
+    'Opening balance management'
+  ],
+
+  outcomes: [
+    'Developed a complete personal finance management application',
+    'Implemented income and expense tracking functionality',
+    'Created interactive financial analytics and visualizations',
+    'Integrated budget and recurring transaction management',
+    'Designed a responsive mobile-friendly user interface'
+  ],
+
+  images: [
+    'screenshots/flutter-expense-tracker/img1.png',
+    'screenshots/flutter-expense-tracker/img2.png',
+    'screenshots/flutter-expense-tracker/img3.png',
+    'screenshots/flutter-expense-tracker/img4.png',
+    'screenshots/flutter-expense-tracker/img5.png',
+    'screenshots/flutter-expense-tracker/img6.png',
+    'screenshots/flutter-expense-tracker/img7.png',
+    'screenshots/flutter-expense-tracker/img8.png'
+  ]
 }
 ];
 
@@ -896,13 +1031,30 @@ function renderTechStack(p) {
 
 let galleryMode = 'grid';
 
+
 function renderGallery(p) {
   const el = document.getElementById('detailGallery');
-  if (!p.images || p.images.length === 0) { el.style.display = 'none'; return; }
+
+  if (!p.images || p.images.length === 0) {
+    el.style.display = 'none';
+    el.classList.remove('flutter-gallery');
+    return;
+  }
+
   lightboxImages = p.images;
+
   el.style.display = 'block';
+
+  // Apply phone gallery ONLY to Flutter projects
+  if (p.tech === 'Flutter') {
+    el.classList.add('flutter-gallery');
+  } else {
+    el.classList.remove('flutter-gallery');
+  }
+
   el.innerHTML = buildGalleryHTML(p.images, galleryMode);
 }
+
 
 function buildGalleryHTML(images, mode) {
   const cols = images.length <= 2 ? 'cols-2' : 'cols-3';
